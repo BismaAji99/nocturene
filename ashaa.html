@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ashaa ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #ffe4ec, #f8d9f5);
+  color: #75465d;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.card {
+  background: #fffafc;
+  width: 100%;
+  max-width: 420px;
+  padding: 35px 25px;
+  text-align: center;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #bd789533;
+  position: relative;
+  z-index: 2;
+}
+
+.heart {
+  font-size: 55px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.15); }
+}
+
+h1 {
+  font-size: 27px;
+}
+
+p {
+  line-height: 1.8;
+}
+
+button {
+  margin-top: 20px;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 30px;
+  background: #e89bb8;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #d87da3;
+}
+
+#message {
+  display: none;
+  margin-top: 20px;
+  padding: 18px;
+  background: #fff0f5;
+  border-radius: 15px;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flower {
+  position: fixed;
+  bottom: -60px;
+  font-size: 30px;
+  pointer-events: none;
+  z-index: 1;
+  animation: bloom 4s ease-out forwards;
+}
+
+@keyframes bloom {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-25vh) rotate(30deg) scale(1.2);
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg) scale(0.8);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="heart">♡</div>
+
+  <h1>For Ashaa</h1>
+
+  <p>
+    Hi, there's something special
+    I want to share with you.
+  </p>
+
+  <button onclick="openMessage()">
+    Open Your Message ♡
+  </button>
+
+  <div id="message">
+    <h2>Dear You ♡</h2>
+    <p>
+      Heyy, just wanna remind that you're amazing, okay?
+      Don't forget that. Keep smiling and being your cute self.
+      You deserve all the good things in life. Take caree!
+    </p>
+    <p>With love, ♡</p>
+  </div>
+
+<script>
+function openMessage() {
+  document.getElementById("message").style.display = "block";
+
+  const flowers = ["🌸", "🌷", "🌼", "🌺", "💐"];
+
+  for (let i = 0; i < 25; i++) {
+    const flower = document.createElement("div");
+
+    flower.className = "flower";
+    flower.innerHTML =
+      flowers[Math.floor(Math.random() * flowers.length)];
+
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDelay = Math.random() * 1.5 + "s";
+
+    document.body.appendChild(flower);
+
+    setTimeout(() => {
+      flower.remove();
+    }, 6000);
+  }
+}
+</script>
+
+</body>
+</html>
